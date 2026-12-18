@@ -56,7 +56,7 @@ const BackspaceStringCompare = () => {
                 <Paragraph
                     content={"After processing both strings, we compare the final stacks. If they contain the same characters in the same order, the strings are equal."} />
 
-                <CodeBlock language={"javascript"} code={solutions.backspace_string_compare.stack.javascript} />
+                <CodeBlock codes={solutions.backspace_string_compare.stack} />
 
                 <BackspaceStackVisualizer />
 
@@ -76,7 +76,7 @@ const BackspaceStringCompare = () => {
                 <Paragraph
                     content={"We use two pointers starting from the end of each string. For each string, we find the next valid character by properly handling backspaces, then compare these characters. If all valid characters match and both strings are exhausted simultaneously, they are equal."} />
 
-                <CodeBlock language={"javascript"} code={solutions.backspace_string_compare.two_pointers.javascript} />
+                <CodeBlock codes={solutions.backspace_string_compare.two_pointers} />
 
                 <BackspaceTwoPointerVisualizer />
 

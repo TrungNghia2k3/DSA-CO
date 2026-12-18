@@ -92,10 +92,7 @@ const Permutations = () => {
                         "Space Complexity: O(n) - recursion depth (excluding output space)"
                     ]} />
 
-                <CodeBlock
-                    language="javascript"
-                    code={solutions.permutations.recursion.javascript}
-                />
+                <CodeBlock codes={solutions.permutations.recursion} />
 
                 <PermutationsRecursionVisualizer />
             </section>
@@ -134,10 +131,7 @@ const Permutations = () => {
                         "Space Complexity: O(n! × n) - storing all permutations during construction"
                     ]} />
 
-                <CodeBlock
-                    language="javascript"
-                    code={solutions.permutations.iteration.javascript}
-                />
+                <CodeBlock codes={solutions.permutations.iteration} />
 
                 <PermutationsIterationVisualizer />
             </section>
@@ -188,10 +182,7 @@ const Permutations = () => {
                         "Space Complexity: O(n) - recursion depth + current path (excluding output)"
                     ]} />
 
-                <CodeBlock
-                    language="javascript"
-                    code={solutions.permutations.backtracking.javascript}
-                />
+                <CodeBlock codes={solutions.permutations.backtracking} />
 
                 <PermutationsBacktrackingVisualizer />
 

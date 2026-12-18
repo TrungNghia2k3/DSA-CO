@@ -71,10 +71,7 @@ const TwoSumII = () => {
                         "Space Complexity: O(1) - only using constant extra space"
                     ]} />
 
-                <CodeBlock
-                    language="javascript"
-                    code={solutions.two_sum_ii.brute_force.javascript}
-                />
+                <CodeBlock codes={solutions.two_sum_ii.brute_force} />
 
                 <TwoSumIIBruteForceVisualizer />
             </section>
@@ -100,10 +97,7 @@ const TwoSumII = () => {
                         "Space Complexity: O(1) - only using constant extra space"
                     ]} />
 
-                <CodeBlock
-                    language="javascript"
-                    code={solutions.two_sum_ii.binary_search.javascript}
-                />
+                <CodeBlock codes={solutions.two_sum_ii.binary_search} />
 
                 <TwoSumIIBinarySearchVisualizer />
             </section>
@@ -130,10 +124,7 @@ const TwoSumII = () => {
                         "Space Complexity: O(n) - hash map can store up to n elements"
                     ]} />
 
-                <CodeBlock
-                    language="javascript"
-                    code={solutions.two_sum_ii.hash_map.javascript}
-                />
+                <CodeBlock codes={solutions.two_sum_ii.hash_map} />
 
                 <TwoSumIIHashMapVisualizer />
             </section>
@@ -170,10 +161,7 @@ const TwoSumII = () => {
                         "Space Complexity: O(1) - only using two pointers"
                     ]} />
 
-                <CodeBlock
-                    language="javascript"
-                    code={solutions.two_sum_ii.two_pointers.javascript}
-                />
+                <CodeBlock codes={solutions.two_sum_ii.two_pointers} />
 
                 <TwoSumIITwoPointersVisualizer />
 

@@ -17,23 +17,36 @@ export const normalizeCode = (code = '') => {
 };
 
 /**
- * Strip JS/C-style single-line (//) and block (/* ... *\/) comments while
- * preserving string literals ('...', "...", `...`).
+ * Strip comments cleanly while preserving string literals.
+ * Supports JS/Java/C-style (//, /* ... *\/) and Python (#) comments.
  */
-export const stripComments = (code = '') => {
+export const stripComments = (code = '', language = 'javascript') => {
     const normalized = normalizeCode(code);
     if (!normalized) return '';
 
+    const isPython = String(language).toLowerCase() === 'python';
     let result = '';
     let i = 0;
     const len = normalized.length;
-    let inString = null; // "'", '"', or '`'
+    let inString = null; // "'", '"', '`', "'''", or '"""'
 
     while (i < len) {
         const ch = normalized[i];
         const next = normalized[i + 1];
 
         if (inString) {
+            if (inString.length === 3) {
+                if (normalized.slice(i, i + 3) === inString) {
+                    result += inString;
+                    inString = null;
+                    i += 3;
+                    continue;
+                }
+                result += ch;
+                i += 1;
+                continue;
+            }
+
             result += ch;
             if (ch === '\\' && i + 1 < len) {
                 result += next;
@@ -47,15 +60,32 @@ export const stripComments = (code = '') => {
             continue;
         }
 
-        if (ch === "'" || ch === '"' || ch === '`') {
+        // Triple-quoted Python strings
+        if (isPython && (normalized.slice(i, i + 3) === '"""' || normalized.slice(i, i + 3) === "'''")) {
+            inString = normalized.slice(i, i + 3);
+            result += inString;
+            i += 3;
+            continue;
+        }
+
+        if (ch === "'" || ch === '"' || (!isPython && ch === '`')) {
             inString = ch;
             result += ch;
             i += 1;
             continue;
         }
 
-        // Single-line comment
-        if (ch === '/' && next === '/') {
+        // Python single-line comment
+        if (isPython && ch === '#') {
+            i += 1;
+            while (i < len && normalized[i] !== '\n') {
+                i += 1;
+            }
+            continue;
+        }
+
+        // JS/Java/C-style single-line comment
+        if (!isPython && ch === '/' && next === '/') {
             i += 2;
             while (i < len && normalized[i] !== '\n') {
                 i += 1;
@@ -63,8 +93,8 @@ export const stripComments = (code = '') => {
             continue;
         }
 
-        // Block comment (preserve newlines so line indices stay aligned for cleanup)
-        if (ch === '/' && next === '*') {
+        // JS/Java/C-style block comment (preserve newlines so line indices stay aligned for cleanup)
+        if (!isPython && ch === '/' && next === '*') {
             i += 2;
             while (i < len && !(normalized[i] === '*' && normalized[i + 1] === '/')) {
                 if (normalized[i] === '\n') {

@@ -79,10 +79,7 @@ const ThreeSum = () => {
                         "Space Complexity: O(1) for the algorithm, O(k) for storing results where k is the number of triplets"
                     ]} />
 
-                <CodeBlock
-                    language="javascript"
-                    code={solutions.three_sum.brute_force.javascript}
-                />
+                <CodeBlock codes={solutions.three_sum.brute_force} />
 
                 <ThreeSumBruteForceVisualizer />
             </section>
@@ -109,10 +106,7 @@ const ThreeSum = () => {
                         "Space Complexity: O(n) for the hash map storing frequencies"
                     ]} />
 
-                <CodeBlock
-                    language="javascript"
-                    code={solutions.three_sum.hash_map.javascript}
-                />
+                <CodeBlock codes={solutions.three_sum.hash_map} />
 
                 <Paragraph content={"While this approach reduces time complexity, it requires additional space for the hash map and can be more complex to implement correctly, especially when handling duplicates."} />
             </section>
@@ -149,10 +143,7 @@ const ThreeSum = () => {
                         "Space Complexity: O(1) if we don't count the output array"
                     ]} />
 
-                <CodeBlock
-                    language="javascript"
-                    code={solutions.three_sum.two_pointers.javascript}
-                />
+                <CodeBlock codes={solutions.three_sum.two_pointers} />
 
                 <ThreeSumTwoPointersVisualizer />
 

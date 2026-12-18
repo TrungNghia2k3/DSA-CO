@@ -79,8 +79,8 @@ const CodeTypingPractice = ({ language = 'javascript', code = '' }) => {
     const codeContainerRef = useRef(null);
 
     const targetCode = useMemo(() => {
-        return skipComments ? stripComments(code) : normalizeCode(code);
-    }, [code, skipComments]);
+        return skipComments ? stripComments(code, language) : normalizeCode(code);
+    }, [code, language, skipComments]);
 
     // Pre-split target code into lines with their starting global character offsets
     const lines = useMemo(() => {

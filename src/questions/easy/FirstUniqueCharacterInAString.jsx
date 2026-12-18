@@ -65,7 +65,7 @@ const FirstUniqueCharacterInAString = () => {
                     ]}
                     type={"ol"} />
 
-                <CodeBlock language={"javascript"} code={solutions.first_unique_character_in_a_string.brute_force.javascript} />
+                <CodeBlock codes={solutions.first_unique_character_in_a_string.brute_force} />
 
                 <FirstUniqueCharBruteForceVisualizer />
 
@@ -92,7 +92,7 @@ const FirstUniqueCharacterInAString = () => {
                     ]}
                     type={"ol"} />
 
-                <CodeBlock language={"javascript"} code={solutions.first_unique_character_in_a_string.hash_map.javascript} />
+                <CodeBlock codes={solutions.first_unique_character_in_a_string.hash_map} />
 
                 <FirstUniqueCharHashMapVisualizer />
 
@@ -121,7 +121,7 @@ const FirstUniqueCharacterInAString = () => {
                     ]}
                     type={"ol"} />
 
-                <CodeBlock language={"javascript"} code={solutions.first_unique_character_in_a_string.iteration.javascript} />
+                <CodeBlock codes={solutions.first_unique_character_in_a_string.iteration} />
 
                 <FirstUniqueCharIterationVisualizer />
 
@@ -156,7 +156,7 @@ const FirstUniqueCharacterInAString = () => {
                 <Paragraph
                     content={"This approach is more efficient than naive solutions because it processes the string only once and maintains the result incrementally, avoiding the need to scan the entire string multiple times."} />
 
-                <CodeBlock language={"javascript"} code={solutions.first_unique_character_in_a_string.queue_frequency.javascript} />
+                <CodeBlock codes={solutions.first_unique_character_in_a_string.queue_frequency} />
 
                 <FirstUniqueCharQueueFrequencyArrayVisualizer />
 

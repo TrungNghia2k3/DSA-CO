@@ -59,7 +59,7 @@ const TwoSum = () => {
                 <Paragraph
                     content={"We can then easily check if a given pair adds up to our target. If it does then we have found our solution and we can return the two indices."} />
 
-                <CodeBlock language={"javascript"} code={solutions.two_sum.brute_force.javascript} />
+                <CodeBlock codes={solutions.two_sum.brute_force} />
 
                 <TwoSumBruteForceVisualizer />
 
@@ -101,7 +101,7 @@ const TwoSum = () => {
                     ]}
                     type={"ol"} />
 
-                <CodeBlock language={"javascript"} code={solutions.two_sum.hash_table.javascript} />
+                <CodeBlock codes={solutions.two_sum.hash_table} />
 
                 <TwoSumHashTableVisualizer />
 

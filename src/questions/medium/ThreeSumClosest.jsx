@@ -70,10 +70,7 @@ const ThreeSumClosest = () => {
                         "Space Complexity: O(1) - only using constant extra space"
                     ]} />
 
-                <CodeBlock
-                    language="javascript"
-                    code={solutions.three_sum_closest.brute_force.javascript}
-                />
+                <CodeBlock codes={solutions.three_sum_closest.brute_force} />
 
                 <ThreeSumClosestBruteForceVisualizer />
             </section>
@@ -114,10 +111,7 @@ const ThreeSumClosest = () => {
                         "Space Complexity: O(1) - only using constant extra space (excluding sorting)"
                     ]} />
 
-                <CodeBlock
-                    language="javascript"
-                    code={solutions.three_sum_closest.two_pointers.javascript}
-                />
+                <CodeBlock codes={solutions.three_sum_closest.two_pointers} />
 
                 <ThreeSumClosestTwoPointersVisualizer />
 

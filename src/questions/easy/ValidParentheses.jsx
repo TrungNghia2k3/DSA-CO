@@ -58,7 +58,7 @@ const ValidParentheses = () => {
 
                 <Paragraph content={"The brute force approach involves checking all possible combinations of parentheses to see if they can be matched correctly. This method is not efficient for larger strings but serves as a good starting point."} />
 
-                <CodeBlock language={"javascript"} code={solutions.valid_parentheses.brute_force.javascript} />
+                <CodeBlock codes={solutions.valid_parentheses.brute_force} />
 
                 <Complexity time={"n^2"} space={"n"} />
 
@@ -77,7 +77,7 @@ const ValidParentheses = () => {
                 <Image imageURL={imagesProblem["Valid Parentheses"]["image 6"]} />
                 <Image imageURL={imagesProblem["Valid Parentheses"]["image 7"]} />
 
-                <CodeBlock language={"javascript"} code={solutions.valid_parentheses.stack.javascript} />
+                <CodeBlock codes={solutions.valid_parentheses.stack} />
 
                 <Complexity time={"n"} space={"n"} />
 

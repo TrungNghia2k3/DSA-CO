@@ -75,7 +75,7 @@ const NumberOfRecentCalls = () => {
                 <Paragraph
                     content={"The sliding window nature of this problem means that as time progresses, older requests naturally fall out of the relevant time range and need to be removed. The queue efficiently maintains this sliding window."} />
 
-                <CodeBlock language={"javascript"} code={solutions.number_of_recent_calls.queue.javascript} />
+                <CodeBlock codes={solutions.number_of_recent_calls.queue} />
 
                 <NumberOfRecentCallsVisualizer />
 

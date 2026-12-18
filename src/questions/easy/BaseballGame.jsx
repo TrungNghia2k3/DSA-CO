@@ -99,7 +99,7 @@ const BaseballGame = () => {
                     ]}
                     type={"ol"} />
 
-                <CodeBlock language={"javascript"} code={solutions.baseball_game.stack.javascript} />
+                <CodeBlock codes={solutions.baseball_game.stack} />
 
                 <BaseballGameVisualizer />
 

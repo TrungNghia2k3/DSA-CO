@@ -74,10 +74,7 @@ const FourSum = () => {
                         "Space Complexity: O(k) - where k is the number of unique quadruplets"
                     ]} />
 
-                <CodeBlock
-                    language="javascript"
-                    code={solutions.four_sum.brute_force.javascript}
-                />
+                <CodeBlock codes={solutions.four_sum.brute_force} />
 
                 <FourSumBruteForceVisualizer />
             </section>
@@ -105,10 +102,7 @@ const FourSum = () => {
                         "Space Complexity: O(n) - hash map storage + O(k) for results"
                     ]} />
 
-                <CodeBlock
-                    language="javascript"
-                    code={solutions.four_sum.hash_map.javascript}
-                />
+                <CodeBlock codes={solutions.four_sum.hash_map} />
 
                 <FourSumHashMapVisualizer />
             </section>
@@ -136,10 +130,7 @@ const FourSum = () => {
                         "Space Complexity: O(1) - excluding output space"
                     ]} />
 
-                <CodeBlock
-                    language="javascript"
-                    code={solutions.four_sum.two_pointers.javascript}
-                />
+                <CodeBlock codes={solutions.four_sum.two_pointers} />
 
                 <FourSumTwoPointersRegularVisualizer />
             </section>
@@ -188,10 +179,7 @@ const FourSum = () => {
                         "Space Complexity: O(k) - recursion depth + O(result) for output"
                     ]} />
 
-                <CodeBlock
-                    language="javascript"
-                    code={solutions.four_sum.k_sum_two_pointers.javascript}
-                />
+                <CodeBlock codes={solutions.four_sum.k_sum_two_pointers} />
 
                 <FourSumTwoPointersVisualizer />
 

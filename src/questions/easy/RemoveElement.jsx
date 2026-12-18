@@ -54,7 +54,7 @@ const RemoveElement = () => {
             <section id="remove-element-brute-force">
                 <Heading heading={"Approach 1: Brute Force"} />
 
-                <CodeBlock language={"javascript"} code={solutions.remove_element.brute_force.javascript} />
+                <CodeBlock codes={solutions.remove_element.brute_force} />
 
                 <RemoveElementBruteForceVisualizer />
             </section>
@@ -62,13 +62,13 @@ const RemoveElement = () => {
             <section id="remove-element-two-pointers-i">
                 <Heading heading={"Approach 2: Two Pointers I"} />
 
-                <CodeBlock language={"javascript"} code={solutions.remove_element.two_pointers_i.javascript} />
+                <CodeBlock codes={solutions.remove_element.two_pointers_i} />
             </section>
 
             <section id="remove-element-two-pointers-ii">
                 <Heading heading={"Approach 2: Two Pointers II"} />
 
-                <CodeBlock language={"javascript"} code={solutions.remove_element.two_pointers_ii.javascript} />
+                <CodeBlock codes={solutions.remove_element.two_pointers_ii} />
             </section>
 
             <RemoveElementTwoPointersVisualizer />
