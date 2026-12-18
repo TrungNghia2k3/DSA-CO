@@ -1,7 +1,9 @@
 import React from 'react';
 import Heading from "./Heading.jsx";
 
-const References = ({references}) => {
+const References = ({ references = [] }) => {
+    if (!references.length) return null;
+
     return (
         <section className="mt-10">
             <Heading heading="Reference"/>

@@ -1,3 +1,10 @@
+const ALIGN_CLASSES = {
+    left: 'text-left',
+    center: 'text-center',
+    right: 'text-right',
+    justify: 'text-justify',
+};
+
 const Table = ({rows, cols, striped = false, data}) => {
     return (
         <div className="overflow-x-auto my-5">
@@ -15,10 +22,12 @@ const Table = ({rows, cols, striped = false, data}) => {
                                 backgroundColor = 'transparent',
                             } = cell;
 
+                            const alignClass = ALIGN_CLASSES[align] || 'text-center';
+
                             return (
                                 <td
                                     key={colIndex}
-                                    className={`text-sm sm:text-base lg:text-lg border border-gray-300 ${backgroundColor} ${padding} text-${align} ${bold ? 'font-bold' : ''} whitespace-nowrap`}
+                                    className={`text-sm sm:text-base lg:text-lg border border-gray-300 ${backgroundColor} ${padding} ${alignClass} ${bold ? 'font-bold' : ''} whitespace-nowrap`}
                                 >
                                     {text}
                                 </td>

@@ -6,7 +6,7 @@ import ThreeSumBruteForceVisualizer from "../../visualizer/problem/three-sum/Thr
 import ThreeSumTwoPointersVisualizer from "../../visualizer/problem/three-sum/ThreeSumTwoPointersVisualizer.jsx";
 
 // Assets
-import { solutions, questions } from "../../assets/data";
+import { solutions, questionsReferences } from "../../assets/data";
 
 const ThreeSum = () => {
 
@@ -159,7 +159,7 @@ const ThreeSum = () => {
                 <Paragraph content={"This approach is optimal because it combines the benefits of the sorted array property with the efficiency of two pointers, avoiding the need for additional data structures while maintaining excellent time complexity."} />
             </section>
 
-            <References references={questions.three_sum} />
+            <References references={questionsReferences.three_sum} />
         </div>
     );
 };

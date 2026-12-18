@@ -14,12 +14,32 @@ import Navbar from './components/Navbar';
 import Breadcrumb from './components/Breadcrumb';
 
 // Assets
-import { questions } from './assets/data/questions.js';
+import { classicProblems } from './assets/data/classicProblems.js';
+import { toSlug } from './utils/utils.js';
 
 const App = () => {
     const location = useLocation();
     const navigate = useNavigate();
     const [breadcrumb, setBreadcrumb] = useState(['Home']);
+    const [questions, setQuestions] = useState([]);
+    const [questionsLoaded, setQuestionsLoaded] = useState(false);
+
+    // Lazy-load the large questions dataset only when visiting /problem routes
+    useEffect(() => {
+        if (!location.pathname.startsWith('/problem') || questionsLoaded) return;
+
+        let cancelled = false;
+        import('./assets/data/questions.js').then((module) => {
+            if (!cancelled) {
+                setQuestions(module.questions);
+                setQuestionsLoaded(true);
+            }
+        });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [location.pathname, questionsLoaded]);
 
     // Update breadcrumb based on current location
     useEffect(() => {
@@ -41,15 +61,15 @@ const App = () => {
             );
             setBreadcrumb(['Problem', question?.title || 'Question']);
         } else if (path.startsWith('/classic-problem/')) {
-            const problemSlug = segments[1];
-            // Convert slug back to problem name for breadcrumb
-            const problemName = decodeURIComponent(problemSlug).replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+            const problemSlug = decodeURIComponent(segments[1] || '').toLowerCase();
+            const matchedProblem = classicProblems.find(p => toSlug(p.name) === problemSlug);
+            const problemName = matchedProblem?.name || problemSlug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
             setBreadcrumb(['Home', 'Classic Problems', problemName]);
         } else if (path.startsWith('/algorithm/')) {
             const algorithmName = decodeURIComponent(segments[1]);
             setBreadcrumb(['Home', algorithmName]);
         }
-    }, [location.pathname]);
+    }, [location.pathname, questions]);
 
     // Handle click on an algorithm (navigate to algorithm detail)
     const handleAlgorithmClick = (algorithmName) => {
@@ -58,8 +78,7 @@ const App = () => {
 
     // Handle click on a classic problem (navigate to classic problem detail)
     const handleClassicProblemClick = (problem) => {
-        const problemSlug = problem.name.toLowerCase().replace(/\s+/g, '-').replace(/[()]/g, '');
-        navigate(`/classic-problem/${problemSlug}`);
+        navigate(`/classic-problem/${toSlug(problem.name)}`);
     };
 
     // Navigation function to handle page switching
@@ -105,6 +124,8 @@ const App = () => {
 
     // Handle breadcrumb clicks
     const handleBreadcrumbClick = (index) => {
+        if (index === breadcrumb.length - 1) return;
+
         const crumb = breadcrumb[index];
         
         if (crumb === 'Home') {
@@ -141,6 +162,7 @@ const App = () => {
                             element={
                                 <Problem 
                                     questions={questions}
+                                    isLoading={!questionsLoaded}
                                     onQuestionClick={(question) => {
                                         navigate(`/problem/${question?.id || question?.title}`);
                                     }}
@@ -156,6 +178,7 @@ const App = () => {
                             element={
                                 <QuestionDetail 
                                     questions={questions}
+                                    isLoading={!questionsLoaded}
                                 />
                             } 
                         />

@@ -1,13 +1,14 @@
 import { useParams } from 'react-router-dom';
 import { classicProblems } from '../assets/data/classicProblems';
 import { classicProblemComponents } from '../classic-problems';
+import { toSlug } from '../utils/utils';
 
 const ClassicProblemDetail = () => {
     const { problemSlug } = useParams();
-    
-    // Find the problem by converting slug back to name
-    const problemName = decodeURIComponent(problemSlug).replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-    const problem = classicProblems.find(p => p.name.toLowerCase() === problemName.toLowerCase());
+
+    // Find the problem by matching normalized slug
+    const normalizedSlug = decodeURIComponent(problemSlug || '').toLowerCase();
+    const problem = classicProblems.find(p => toSlug(p.name) === normalizedSlug);
     
     // Get the corresponding component
     const ProblemComponent = classicProblemComponents[problem?.name];

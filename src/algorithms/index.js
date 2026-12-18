@@ -16,6 +16,7 @@ import Hashing from "./Hashing.jsx";
 import Recursion from "./Recursion.jsx";
 import BackTracking from "./BackTracking.jsx";
 import FloydCycleFindingAlgorithm from './FloydCycleFindingAlgorithm.jsx';
+import SlidingWindow from './SlidingWindow.jsx';
 
 export const algorithmComponents = {
     // Sorting
@@ -38,5 +39,6 @@ export const algorithmComponents = {
     'Recursion': Recursion,
     'Backtracking': BackTracking,
     'Floyd’s Cycle Finding Algorithm': FloydCycleFindingAlgorithm,
+    'Sliding Window': SlidingWindow,
     // ... add others in the same format
 };

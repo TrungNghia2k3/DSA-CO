@@ -4,7 +4,7 @@ import FilterQuestionAside from "../layouts/FilterQuestionAside.jsx";
 
 const ITEMS_PER_PAGE = 30;
 
-const Problem = ({ questions, onQuestionClick }) => {
+const Problem = ({ questions, isLoading = false, onQuestionClick }) => {
     const [selectedDifficulties, setSelectedDifficulties] = useState([]);
     const [selectedCategories, setSelectedCategories] = useState([]);
     const [search, setSearch] = useState('');
@@ -65,13 +65,19 @@ const Problem = ({ questions, onQuestionClick }) => {
 
                 {/* Questions List - Bottom on mobile, Left on desktop */}
                 <div className="w-full lg:w-10/12 flex flex-col gap-3 order-2 lg:order-1">
-                    {paginatedQuestions.map((question) => (
-                        <QuestionCard
-                            key={question.id}
-                            question={question}
-                            onClick={() => onQuestionClick(question)}
-                        />
-                    ))}
+                    {isLoading ? (
+                        <div className="layout-default-bg rounded-lg p-8 text-center text-gray-300">
+                            Loading problems...
+                        </div>
+                    ) : (
+                        paginatedQuestions.map((question) => (
+                            <QuestionCard
+                                key={question.id}
+                                question={question}
+                                onClick={() => onQuestionClick(question)}
+                            />
+                        ))
+                    )}
 
                     {/* Pagination */}
                     {totalPages > 1 && (

@@ -5,6 +5,7 @@ export { default as Breadcrumb } from "./Breadcrumb.jsx";
 export { default as Bullet } from "./Bullet.jsx";
 export { default as ClassicProblemCard } from "./ClassicProblemCard.jsx";
 export { default as CodeBlock } from "./CodeBlock.jsx";
+export { default as CodeTypingPractice } from "./CodeTypingPractice.jsx";
 export { default as Complexity } from "./Complexity.jsx";
 export { default as ConstraintsBullet } from "./ConstraintsBullet.jsx";
 export { default as Example } from "./Example.jsx";

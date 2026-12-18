@@ -20,3 +20,12 @@ export const sortAlphabetically = (array) => {
         return aStr.localeCompare(bStr);
     });
 };
+
+export const toSlug = (text) => {
+    if (!text || typeof text !== 'string') return '';
+    return text
+        .toLowerCase()
+        .trim()
+        .replace(/[()]/g, '')
+        .replace(/\s+/g, '-');
+};
