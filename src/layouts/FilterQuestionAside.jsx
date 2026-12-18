@@ -13,11 +13,25 @@ const difficultyItems = [
 
 const categoryItems = [...categoryQuestions].sort((a, b) => a.localeCompare(b));
 
-const FilterQuestionAside = ({ selectedDifficulties, onDifficultyChange, selectedCategories, onCategoryChange, search, onSearchChange }) => {
+const FilterQuestionAside = ({
+    selectedDifficulties,
+    onDifficultyChange,
+    selectedCategories,
+    onCategoryChange,
+    onlyWithSolution = false,
+    onOnlyWithSolutionChange,
+    solutionCount = 0,
+    search,
+    onSearchChange,
+}) => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     // Get active filter count for display
-    const activeFiltersCount = selectedDifficulties.length + selectedCategories.length + (search ? 1 : 0);
+    const activeFiltersCount =
+        selectedDifficulties.length +
+        selectedCategories.length +
+        (onlyWithSolution ? 1 : 0) +
+        (search ? 1 : 0);
 
     return (
         <>
@@ -52,6 +66,26 @@ const FilterQuestionAside = ({ selectedDifficulties, onDifficultyChange, selecte
                         onChange={(e) => onSearchChange(e.target.value)}
                         className="w-full pl-10 p-2 rounded bg-[#2a2b38] text-white border border-gray-700 focus:outline-none text-base"
                     />
+                </div>
+
+                <div className="pt-4 mt-4 border-t border-t-gray-700 border-solid">
+                    <h3 className="text-xl font-semibold mb-2 uppercase">Solution</h3>
+                    <label className="flex items-center justify-between space-x-2 mb-1 cursor-pointer">
+                        <span className="flex items-center space-x-2">
+                            <input
+                                type="checkbox"
+                                checked={onlyWithSolution}
+                                onChange={onOnlyWithSolutionChange}
+                                className="w-4 h-4 accent-green-500 bg-[#2a2b38] border border-gray-700 rounded cursor-pointer"
+                            />
+                            <span>Has Solution</span>
+                        </span>
+                        {solutionCount > 0 && (
+                            <span className="bg-green-600/20 text-green-300 border border-green-500/40 rounded px-1.5 py-0.5 text-xs">
+                                {solutionCount}
+                            </span>
+                        )}
+                    </label>
                 </div>
 
                 <div className="py-4 my-4 border-y border-y-gray-700 border-solid">
@@ -129,6 +163,26 @@ const FilterQuestionAside = ({ selectedDifficulties, onDifficultyChange, selecte
                                     onChange={(e) => onSearchChange(e.target.value)}
                                     className="w-full pl-10 p-2 rounded bg-[#2a2b38] text-white border border-gray-700 focus:outline-none text-base"
                                 />
+                            </div>
+
+                            <div className="pt-4 mt-4 border-t border-t-gray-700 border-solid">
+                                <h3 className="text-xl font-semibold mb-2 uppercase">Solution</h3>
+                                <label className="flex items-center justify-between space-x-2 mb-1 cursor-pointer">
+                                    <span className="flex items-center space-x-2">
+                                        <input
+                                            type="checkbox"
+                                            checked={onlyWithSolution}
+                                            onChange={onOnlyWithSolutionChange}
+                                            className="w-4 h-4 accent-green-500 bg-[#2a2b38] border border-gray-700 rounded cursor-pointer"
+                                        />
+                                        <span>Has Solution</span>
+                                    </span>
+                                    {solutionCount > 0 && (
+                                        <span className="bg-green-600/20 text-green-300 border border-green-500/40 rounded px-1.5 py-0.5 text-xs">
+                                            {solutionCount}
+                                        </span>
+                                    )}
+                                </label>
                             </div>
 
                             <div className="py-4 my-4 border-y border-y-gray-700 border-solid">

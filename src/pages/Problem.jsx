@@ -1,12 +1,14 @@
 import { useState, useMemo } from 'react';
 import QuestionCard from '../components/QuestionCard';
 import FilterQuestionAside from "../layouts/FilterQuestionAside.jsx";
+import { hasQuestionSolution } from '../utils/solutionUtils.js';
 
 const ITEMS_PER_PAGE = 30;
 
 const Problem = ({ questions, isLoading = false, onQuestionClick }) => {
     const [selectedDifficulties, setSelectedDifficulties] = useState([]);
     const [selectedCategories, setSelectedCategories] = useState([]);
+    const [onlyWithSolution, setOnlyWithSolution] = useState(false);
     const [search, setSearch] = useState('');
     const [currentPage, setCurrentPage] = useState(1);
 
@@ -33,14 +35,24 @@ const Problem = ({ questions, isLoading = false, onQuestionClick }) => {
         setCurrentPage(1);
     };
 
+    const handleOnlyWithSolutionChange = () => {
+        setOnlyWithSolution(prev => !prev);
+        setCurrentPage(1);
+    };
+
+    const solutionCount = useMemo(() => {
+        return questions.reduce((count, q) => count + (hasQuestionSolution(q) ? 1 : 0), 0);
+    }, [questions]);
+
     const filteredQuestions = useMemo(() => {
         return questions.filter(q => {
             const difficultyMatch = selectedDifficulties.length === 0 || selectedDifficulties.includes(q.difficulty);
             const categoryMatch = selectedCategories.length === 0 || q.category.some(c => selectedCategories.includes(c));
             const searchMatch = q.title.toLowerCase().includes(search.toLowerCase());
-            return difficultyMatch && categoryMatch && searchMatch;
+            const solutionMatch = !onlyWithSolution || hasQuestionSolution(q);
+            return difficultyMatch && categoryMatch && searchMatch && solutionMatch;
         });
-    }, [questions, selectedDifficulties, selectedCategories, search]);
+    }, [questions, selectedDifficulties, selectedCategories, search, onlyWithSolution]);
 
     const totalPages = Math.ceil(filteredQuestions.length / ITEMS_PER_PAGE);
     const paginatedQuestions = useMemo(() => {
@@ -58,6 +70,9 @@ const Problem = ({ questions, isLoading = false, onQuestionClick }) => {
                         onDifficultyChange={handleDifficultyChange}
                         selectedCategories={selectedCategories}
                         onCategoryChange={handleCategoryChange}
+                        onlyWithSolution={onlyWithSolution}
+                        onOnlyWithSolutionChange={handleOnlyWithSolutionChange}
+                        solutionCount={solutionCount}
                         search={search}
                         onSearchChange={handleSearchChange}
                     />
