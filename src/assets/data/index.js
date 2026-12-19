@@ -8,3 +8,4 @@ export { algorithmsReferences } from "./algorithmsReferences.js";
 export { questionsReferences } from "./questionsReferences.js";
 export { solutions } from "./solutions.js";
 export { imagesProblem } from "./imagesProblem.js";
+export { dsaRoadmapSteps, dsaRoadmapTips, DSA_ROADMAP_SOURCE } from "./dsaRoadmap.js";
