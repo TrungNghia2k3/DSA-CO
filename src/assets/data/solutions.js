@@ -2355,6 +2355,529 @@ function threeSumClosestTwoPointers(nums, target) {
             seen[num] = i
         return []`
         }
+    },
+    longest_common_prefix: {
+        "horizontal_scanning": {
+            "javascript": `class Solution {
+    /**
+     * @param {string[]} strs
+     * @return {string}
+     */
+    longestCommonPrefix(strs) {
+        if (!strs.length) return "";
+        let prefix = strs[0];
+
+        for (let i = 1; i < strs.length; i++) {
+            while (!strs[i].startsWith(prefix)) {
+                prefix = prefix.slice(0, -1);
+                if (prefix === "") return "";
+            }
+        }
+        return prefix;
+    }
+}`,
+            "python": `class Solution:
+    def longestCommonPrefix(self, strs: list[str]) -> str:
+        if not strs:
+            return ""
+        prefix = strs[0]
+
+        for s in strs[1:]:
+            while not s.startswith(prefix):
+                prefix = prefix[:-1]
+                if not prefix:
+                    return ""
+        return prefix`
+        },
+        "sorting": {
+            "javascript": `class Solution {
+    /**
+     * @param {string[]} strs
+     * @return {string}
+     */
+    longestCommonPrefix(strs) {
+        if (!strs.length) return "";
+        strs.sort();
+        const first = strs[0];
+        const last = strs[strs.length - 1];
+        let i = 0;
+
+        while (i < first.length && i < last.length && first[i] === last[i]) {
+            i++;
+        }
+        return first.slice(0, i);
+    }
+}`,
+            "python": `class Solution:
+    def longestCommonPrefix(self, strs: list[str]) -> str:
+        if not strs:
+            return ""
+        strs.sort()
+        first, last = strs[0], strs[-1]
+        i = 0
+
+        while i < len(first) and i < len(last) and first[i] == last[i]:
+            i += 1
+        return first[:i]`
+        }
+    },
+    plus_one: {
+        "reverse_traversal": {
+            "javascript": `class Solution {
+    /**
+     * @param {number[]} digits
+     * @return {number[]}
+     */
+    plusOne(digits) {
+        for (let i = digits.length - 1; i >= 0; i--) {
+            if (digits[i] < 9) {
+                digits[i]++;
+                return digits;
+            }
+            digits[i] = 0;
+        }
+        // All digits were 9 (e.g. [9, 9, 9] -> [1, 0, 0, 0])
+        return [1, ...digits];
+    }
+}`,
+            "python": `class Solution:
+    def plusOne(self, digits: list[int]) -> list[int]:
+        for i in range(len(digits) - 1, -1, -1):
+            if digits[i] < 9:
+                digits[i] += 1
+                return digits
+            digits[i] = 0
+        # All digits were 9 (e.g. [9, 9, 9] -> [1, 0, 0, 0])
+        return [1] + digits`
+        }
+    },
+    merge_sorted_array: {
+        "sort_after_merge": {
+            "javascript": `class Solution {
+    /**
+     * @param {number[]} nums1
+     * @param {number} m
+     * @param {number[]} nums2
+     * @param {number} n
+     * @return {void}
+     */
+    merge(nums1, m, nums2, n) {
+        for (let i = 0; i < n; i++) {
+            nums1[m + i] = nums2[i];
+        }
+        nums1.sort((a, b) => a - b);
+    }
+}`,
+            "python": `class Solution:
+    def merge(self, nums1: list[int], m: int, nums2: list[int], n: int) -> None:
+        for i in range(n):
+            nums1[m + i] = nums2[i]
+        nums1.sort()`
+        },
+        "two_pointers": {
+            "javascript": `class Solution {
+    /**
+     * @param {number[]} nums1
+     * @param {number} m
+     * @param {number[]} nums2
+     * @param {number} n
+     * @return {void}
+     */
+    merge(nums1, m, nums2, n) {
+        let i = m - 1;
+        let j = n - 1;
+        let k = m + n - 1;
+
+        while (j >= 0) {
+            if (i >= 0 && nums1[i] > nums2[j]) {
+                nums1[k] = nums1[i];
+                i--;
+            } else {
+                nums1[k] = nums2[j];
+                j--;
+            }
+            k--;
+        }
+    }
+}`,
+            "python": `class Solution:
+    def merge(self, nums1: list[int], m: int, nums2: list[int], n: int) -> None:
+        i, j, k = m - 1, n - 1, m + n - 1
+
+        while j >= 0:
+            if i >= 0 and nums1[i] > nums2[j]:
+                nums1[k] = nums1[i]
+                i -= 1
+            else:
+                nums1[k] = nums2[j]
+                j -= 1
+            k -= 1`
+        }
+    },
+    best_time_to_buy_and_sell_stock: {
+        "brute_force": {
+            "javascript": `class Solution {
+    /**
+     * @param {number[]} prices
+     * @return {number}
+     */
+    maxProfit(prices) {
+        let maxProfit = 0;
+        for (let i = 0; i < prices.length; i++) {
+            for (let j = i + 1; j < prices.length; j++) {
+                maxProfit = Math.max(maxProfit, prices[j] - prices[i]);
+            }
+        }
+        return maxProfit;
+    }
+}`,
+            "python": `class Solution:
+    def maxProfit(self, prices: list[int]) -> int:
+        max_profit = 0
+        for i in range(len(prices)):
+            for j in range(i + 1, len(prices)):
+                max_profit = max(max_profit, prices[j] - prices[i])
+        return max_profit`
+        },
+        "one_pass": {
+            "javascript": `class Solution {
+    /**
+     * @param {number[]} prices
+     * @return {number}
+     */
+    maxProfit(prices) {
+        let minPrice = Infinity;
+        let maxProfit = 0;
+
+        for (const price of prices) {
+            if (price < minPrice) {
+                minPrice = price;
+            } else {
+                maxProfit = Math.max(maxProfit, price - minPrice);
+            }
+        }
+        return maxProfit;
+    }
+}`,
+            "python": `class Solution:
+    def maxProfit(self, prices: list[int]) -> int:
+        min_price = float("inf")
+        max_profit = 0
+
+        for price in prices:
+            if price < min_price:
+                min_price = price
+            else:
+                max_profit = max(max_profit, price - min_price)
+        return max_profit`
+        }
+    },
+    valid_palindrome: {
+        "reverse_string": {
+            "javascript": `class Solution {
+    /**
+     * @param {string} s
+     * @return {boolean}
+     */
+    isPalindrome(s) {
+        const cleaned = s.toLowerCase().replace(/[^a-z0-9]/g, "");
+        return cleaned === cleaned.split("").reverse().join("");
+    }
+}`,
+            "python": `class Solution:
+    def isPalindrome(self, s: str) -> bool:
+        cleaned = "".join(ch.lower() for ch in s if ch.isalnum())
+        return cleaned == cleaned[::-1]`
+        },
+        "two_pointers": {
+            "javascript": `class Solution {
+    /**
+     * @param {string} s
+     * @return {boolean}
+     */
+    isPalindrome(s) {
+        const isAlphaNum = (ch) => /[a-zA-Z0-9]/.test(ch);
+        let l = 0;
+        let r = s.length - 1;
+
+        while (l < r) {
+            while (l < r && !isAlphaNum(s[l])) l++;
+            while (l < r && !isAlphaNum(s[r])) r--;
+
+            if (s[l].toLowerCase() !== s[r].toLowerCase()) {
+                return false;
+            }
+            l++;
+            r--;
+        }
+        return true;
+    }
+}`,
+            "python": `class Solution:
+    def isPalindrome(self, s: str) -> bool:
+        l, r = 0, len(s) - 1
+
+        while l < r:
+            while l < r and not s[l].isalnum():
+                l += 1
+            while l < r and not s[r].isalnum():
+                r -= 1
+
+            if s[l].lower() != s[r].lower():
+                return False
+            l += 1
+            r -= 1
+        return True`
+        }
+    },
+    contains_duplicate: {
+        "sorting": {
+            "javascript": `class Solution {
+    /**
+     * @param {number[]} nums
+     * @return {boolean}
+     */
+    containsDuplicate(nums) {
+        nums.sort((a, b) => a - b);
+        for (let i = 1; i < nums.length; i++) {
+            if (nums[i] === nums[i - 1]) {
+                return true;
+            }
+        }
+        return false;
+    }
+}`,
+            "python": `class Solution:
+    def containsDuplicate(self, nums: list[int]) -> bool:
+        nums.sort()
+        for i in range(1, len(nums)):
+            if nums[i] == nums[i - 1]:
+                return True
+        return False`
+        },
+        "hash_set": {
+            "javascript": `class Solution {
+    /**
+     * @param {number[]} nums
+     * @return {boolean}
+     */
+    containsDuplicate(nums) {
+        const seen = new Set();
+        for (const num of nums) {
+            if (seen.has(num)) return true;
+            seen.add(num);
+        }
+        return false;
+    }
+}`,
+            "python": `class Solution:
+    def containsDuplicate(self, nums: list[int]) -> bool:
+        seen = set()
+        for num in nums:
+            if num in seen:
+                return True
+            seen.add(num)
+        return False`
+        }
+    },
+    valid_anagram: {
+        "sorting": {
+            "javascript": `class Solution {
+    /**
+     * @param {string} s
+     * @param {string} t
+     * @return {boolean}
+     */
+    isAnagram(s, t) {
+        if (s.length !== t.length) return false;
+        return s.split("").sort().join("") === t.split("").sort().join("");
+    }
+}`,
+            "python": `class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        if len(s) != len(t):
+            return False
+        return sorted(s) == sorted(t)`
+        },
+        "hash_map": {
+            "javascript": `class Solution {
+    /**
+     * @param {string} s
+     * @param {string} t
+     * @return {boolean}
+     */
+    isAnagram(s, t) {
+        if (s.length !== t.length) return false;
+        const count = new Array(26).fill(0);
+
+        for (let i = 0; i < s.length; i++) {
+            count[s.charCodeAt(i) - 97]++;
+            count[t.charCodeAt(i) - 97]--;
+        }
+        return count.every((c) => c === 0);
+    }
+}`,
+            "python": `class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        if len(s) != len(t):
+            return False
+        count = [0] * 26
+
+        for ch_s, ch_t in zip(s, t):
+            count[ord(ch_s) - ord('a')] += 1
+            count[ord(ch_t) - ord('a')] -= 1
+        return all(c == 0 for c in count)`
+        }
+    },
+    move_zeroes: {
+        "extra_array": {
+            "javascript": `class Solution {
+    /**
+     * @param {number[]} nums
+     * @return {void}
+     */
+    moveZeroes(nums) {
+        const nonZero = [];
+        for (const num of nums) {
+            if (num !== 0) nonZero.push(num);
+        }
+        for (let i = 0; i < nums.length; i++) {
+            nums[i] = i < nonZero.length ? nonZero[i] : 0;
+        }
+    }
+}`,
+            "python": `class Solution:
+    def moveZeroes(self, nums: list[int]) -> None:
+        non_zero = [num for num in nums if num != 0]
+        for i in range(len(nums)):
+            nums[i] = non_zero[i] if i < len(non_zero) else 0`
+        },
+        "two_pointers": {
+            "javascript": `class Solution {
+    /**
+     * @param {number[]} nums
+     * @return {void}
+     */
+    moveZeroes(nums) {
+        let insertPos = 0;
+
+        for (let i = 0; i < nums.length; i++) {
+            if (nums[i] !== 0) {
+                [nums[insertPos], nums[i]] = [nums[i], nums[insertPos]];
+                insertPos++;
+            }
+        }
+    }
+}`,
+            "python": `class Solution:
+    def moveZeroes(self, nums: list[int]) -> None:
+        insert_pos = 0
+
+        for i in range(len(nums)):
+            if nums[i] != 0:
+                nums[insert_pos], nums[i] = nums[i], nums[insert_pos]
+                insert_pos += 1`
+        }
+    },
+    range_sum_query_immutable: {
+        "brute_force": {
+            "javascript": `class NumArray {
+    /**
+     * @param {number[]} nums
+     */
+    constructor(nums) {
+        this.nums = nums;
+    }
+
+    /**
+     * @param {number} left
+     * @param {number} right
+     * @return {number}
+     */
+    sumRange(left, right) {
+        let total = 0;
+        for (let i = left; i <= right; i++) {
+            total += this.nums[i];
+        }
+        return total;
+    }
+}`,
+            "python": `class NumArray:
+    def __init__(self, nums: list[int]):
+        self.nums = nums
+
+    def sumRange(self, left: int, right: int) -> int:
+        total = 0
+        for i in range(left, right + 1):
+            total += self.nums[i]
+        return total`
+        },
+        "prefix_sum": {
+            "javascript": `class NumArray {
+    /**
+     * @param {number[]} nums
+     */
+    constructor(nums) {
+        this.prefix = [0];
+        for (const num of nums) {
+            this.prefix.push(this.prefix[this.prefix.length - 1] + num);
+        }
+    }
+
+    /**
+     * @param {number} left
+     * @param {number} right
+     * @return {number}
+     */
+    sumRange(left, right) {
+        return this.prefix[right + 1] - this.prefix[left];
+    }
+}`,
+            "python": `class NumArray:
+    def __init__(self, nums: list[int]):
+        self.prefix = [0]
+        for num in nums:
+            self.prefix.append(self.prefix[-1] + num)
+
+    def sumRange(self, left: int, right: int) -> int:
+        return self.prefix[right + 1] - self.prefix[left]`
+        }
+    },
+    max_consecutive_ones: {
+        "one_pass": {
+            "javascript": `class Solution {
+    /**
+     * @param {number[]} nums
+     * @return {number}
+     */
+    findMaxConsecutiveOnes(nums) {
+        let currentStreak = 0;
+        let maxStreak = 0;
+
+        for (const num of nums) {
+            if (num === 1) {
+                currentStreak++;
+                maxStreak = Math.max(maxStreak, currentStreak);
+            } else {
+                currentStreak = 0;
+            }
+        }
+        return maxStreak;
+    }
+}`,
+            "python": `class Solution:
+    def findMaxConsecutiveOnes(self, nums: list[int]) -> int:
+        current_streak = 0
+        max_streak = 0
+
+        for num in nums:
+            if num == 1:
+                current_streak += 1
+                max_streak = max(max_streak, current_streak)
+            else:
+                current_streak = 0
+        return max_streak`
+        }
     }
 }
 

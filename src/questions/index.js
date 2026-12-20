@@ -35,6 +35,8 @@ import TeemoAttacking from './easy/TeemoAttacking.jsx';
 import NextGreaterElementI from './easy/NextGreaterElementI.jsx';
 import KeyboardRow from './easy/KeyboardRow.jsx';
 import RelativeRanks from './easy/RelativeRanks.jsx';
+import ValidPalindrome from './easy/ValidPalindrome.jsx';
+import ValidAnagram from './easy/ValidAnagram.jsx';
 
 // Medium Questions
 import AddTwoNumbers from './medium/AddTwoNumbers.jsx';
@@ -106,5 +108,7 @@ export const questionComponents = {
     'Teemo Attacking': TeemoAttacking,
     'Next Greater Element I': NextGreaterElementI,
     'Keyboard Row': KeyboardRow,
-    'Relative Ranks': RelativeRanks
+    'Relative Ranks': RelativeRanks,
+    'Valid Palindrome': ValidPalindrome,
+    'Valid Anagram': ValidAnagram
 };
